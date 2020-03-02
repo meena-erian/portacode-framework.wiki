@@ -54,7 +54,7 @@ Files and folders in the protected public directory are loaded according to the 
 
 * Any `ICO`, `PNG`, `GIF`, `WEBP`, `JPG`, or `JPEG` file is served with the header `Cache-Control: max-age=600` along with the proper `Content-Type` and `Content-Length` headers.
 
-* If an `index.php` file was found in a directory, resources linking to that directory will be mapped to that index.pho file
+* If an `index.php`, `index.html`, or `index.htm` file was found in a directory, resources linking to that directory will be mapped to that index with php having higher priority.
 
 * If a file with the name `all.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/all.php`, then requests such as `/users/anything` will be sent to `all.php`
 

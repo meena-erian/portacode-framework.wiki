@@ -56,4 +56,4 @@ Files and folders in the protected public directory are loaded according to the 
 
 * If a file with the name `all.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/all.php`, then requests such as `/users/anything` will be sent to `all.php`
 
-* If there is a php file where its filepath/case-sensitive-name without the `.php` extension matches the requested resource, then the request will be sent to it as long as its name isn't a reserved name such as `all**.php**` or `**index**.php`
+* If there is a php file where its filepath/case-sensitive-name without the `.php` extension matches the requested resource, then the request will be sent to it as long as its not a reserved file name such as `all.php` or `index.php`

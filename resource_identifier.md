@@ -56,7 +56,7 @@ Files and folders in the protected public directory are loaded according to the 
 
 * If an `index.php`, `index.html`, or `index.htm` file was found in a directory, resources linking to that directory will be mapped to that index with php having higher priority.
 
-* If a file with the name `all.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/all.php`, then requests such as `/users/anything` will be sent to `all.php`
+* If a file with the name `default.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/default.php`, then requests such as `/users/anything` will be sent to `default.php`
 
 * If there is a php file ending with  `.p.php` such as `filepath/case-sensitive-name.p.php` then requests to `/filepath/case-sensitive-name` will be sent to it hiding the extension.
 

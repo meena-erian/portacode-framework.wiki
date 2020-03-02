@@ -19,7 +19,7 @@ The centralized starting point of execution provides the following features:
   * :file_folder: lib
   * :file_folder: protected
   * :earth_africa: public
-    * :page_facing_up: .htaccess
+    * :page_facing_up: [.htaccess](https://github.com/meena-erian/portacode-framework/blob/master/src/public/.htaccess)
     * :page_facing_up: index.php
   * :page_facing_up: github.php
   * :page_facing_up: debug.php

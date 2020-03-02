@@ -4,7 +4,8 @@ resource_identifier.php is used to identify the requested resource and map it to
 
 ## Content
 
-`array $mime_types`
+### array $mime_types
+
 **Definition**
 ```php
 $mime_types = array(
@@ -23,15 +24,16 @@ $mime_types = array(
 ***
 
 
-### resolve_request_to
-Resolves the client's request to a particular directory according to Portacode's resource mapping scheme
+### function resolve_request_to
+Resolves the client's request to a particular directory according to [Portacode's resource mapping scheme](#portacodes-resource-mapping-scheme)
 
+**Definion**
 ```php
 function resolve_request_to(string $dir)
 ```
 
 **Parameters**
-* `$dir`: Link to the directory to which the request will be mapped almost as if $dir is the server's public directory. However, it will be mapped according to Portacode's resource mapping scheme which is a little different than that of the Apache server.
+* `$dir`: Link to the directory to which the request will be mapped almost as if $dir is the server's public directory. However, it will be mapped according to [Portacode's resource mapping scheme](#portacodes-resource-mapping-scheme) which is a little different than that of the Apache server.
 
 **Return value**
 This function does not return as the HTTP response is sent withing it and the script is terminated before it returns.
@@ -48,9 +50,9 @@ Files and folders in the protected public directory are loaded according to the 
 
 ### Rules:
 
-* Any JavaScript, JSON, CSS, HTML, HTM, SVG, XML, or TXT file in the protected public directory is compressed and served as is with the proper mime type.
+* Any `JavaScript`, `JSON`, `CSS`, `HTML`, `HTM`, `SVG`, `XML`, or `TXT` file in the protected public directory is compressed and served as is with the proper mime type.
 
-* Any ICO, PNG, GIF, WEBP, JPG, or JPEG file is served with the header `Cache-Control: max-age=600` along with the proper `Content-Type` and `Content-Length` headers.
+* Any `ICO`, `PNG`, `GIF`, `WEBP`, `JPG`, or `JPEG` file is served with the header `Cache-Control: max-age=600` along with the proper `Content-Type` and `Content-Length` headers.
 
 * If an `index.php` file was found in a directory, resources linking to that directory will be mapped to that index.pho file
 

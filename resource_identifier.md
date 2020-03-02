@@ -1,0 +1,59 @@
+# resource_identifier.php
+
+resource_identifier.php is used to identify the requested resource and map it to it's intended file effectively sending the proper HTTP response in the proper format and with the proper HTTP headers.
+
+## Content
+
+`array $mime_types`
+**Definition**
+```php
+$mime_types = array(
+    'svg'     => 'image/svg+xml',
+    'css'     => 'text/css',
+    'js'      => 'application/x-javascript',
+    'json'    => 'application/json',
+    'htm'     => 'text/html',
+    'html'    => 'text/html',
+    'xml'     => 'text/xml',
+    "txt"     => "text/plain"
+);
+```
+
+
+***
+
+
+### resolve_request_to
+Resolves the client's request to a particular directory according to Portacode's resource mapping scheme
+
+```php
+function resolve_request_to(string $dir)
+```
+
+**Parameters**
+* `$dir`: Link to the directory to which the request will be mapped almost as if $dir is the server's public directory. However, it will be mapped according to Portacode's resource mapping scheme which is a little different than that of the Apache server.
+
+**Return value**
+This function does not return as the HTTP response is sent withing it and the script is terminated before it returns.
+
+
+***
+
+
+## Portacode's resource mapping scheme
+
+Portacode's resource mapping scheme defines the way Portacode serves resources in a `protected public directory`. A `protected public directory` is any directory published using the function `resolve_request_to($dir)`. 
+
+Files and folders in the protected public directory are loaded according to the following rules.
+
+### Rules:
+
+* Any JavaScript, JSON, CSS, HTML, HTM, SVG, XML, or TXT file in the protected public directory is compressed and served as is with the proper mime type.
+
+* Any ICO, PNG, GIF, WEBP, JPG, or JPEG file is served with the header `Cache-Control: max-age=600` along with the proper `Content-Type` and `Content-Length` headers.
+
+* If an `index.php` file was found in a directory, resources linking to that directory will be mapped to that index.pho file
+
+* If a file with the name `all.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/all.php`, then requests such as `/users/anything` will be sent to `all.php`
+
+* If there is a php file where its filepath/case-sensitive-name without the `.php` extension matches the requested resource, then the request will be sent to it as long as its name isn't a reserved name such as `all**.php**` or `**index**.php`

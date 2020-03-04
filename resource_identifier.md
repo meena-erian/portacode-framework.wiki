@@ -58,6 +58,8 @@ Files and folders in the protected public directory are loaded according to the 
 
 * If a file with the name `default.php` was found in a directory, all unresolved requests under that directory will be mapped to that file. Example: if you have `/users/default.php`, then requests such as `/users/anything` will be sent to `default.php`
 
+* Files with the name `config.php` are interpreted for all resources lying under the same directory or any child directories before loading the resource itself. This is different that `default.php` as it's like adding a library file; It's interpreted first and the resource routing continues after it unless it terminated the process.
+
 * If there is a php file ending with  `.p.php` such as `filepath/case-sensitive-name.p.php` then requests to `/filepath/case-sensitive-name` will be sent to it hiding the extension.
 
 * `index.php` files cannot be requested directly. ie. if you have `/somedir/index.php` then the URL `/somedir` is sent to `index.php` however, the URL `/somedir/index.php` returns 404.

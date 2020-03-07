@@ -52,10 +52,18 @@ html_add(string $node, string $file)
 
 ### html print
 
-Prints a node or the whole document depending on the provided parameters. if no parameters are provided, it prints the whole documents. otherwise, it's used on the theme template to print a particular node.
+This function is used on the theme template to print a particular node in the HTML document.
 
 ```php
-html_print()
-or
 html_print(string $node, bool $ignore_errors)
+```
+
+
+
+### html send
+
+This function is output the front-end document to the client.
+
+```php
+html_send()
 ```

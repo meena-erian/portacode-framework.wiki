@@ -12,7 +12,7 @@ An associative array with the following key-value pairs.
  |-----|-------|
  | **platform** | The operating system of the client device (eg. Windows, Android, IOS...) | 
  | **browser** | Chrome, Safari or Opera etc.. |
- | **device_type** | eg. **Desktop**, **Tablet** or **smartphone**... |
+ | **device_type** | eg. **Desktop**, **Tablet** or **Mobile Phone**... |
  | **device_pointing_method** | eg. **mouse** or **touchscreen**... |
  | **ismobiledevice** | boolean value |
  | **istablet** | boolean value |

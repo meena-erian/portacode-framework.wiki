@@ -1,13 +1,49 @@
 # gituser.php
 
-gituser.php contains the definition of the class `gituser`. The class gituser represents an interface for interacting with GitHub's OAuth API, Github's RESTful API and also contains functions for creating and managing login sessions.
+gituser.php contains the definition of the class **gituser**. The class gituser represents an interface for interacting with GitHub's OAuth API, Github's RESTful API and also contains functions for creating and managing login sessions.
+
+## Variable 
+
+The following public variables are declared in the class **gituser**
+
+### User variables
+
+ | Variable | Description |  
+ |----------|-------------| 
+ | id       | User id in Portacode's database |
+ | gitid    | User id in Github's database |
+ | handle   | User's Github username (unique but changeable) |
+ | name     | User's Name name on Github (not unique and can be blank) |
+ | email    | User verified email address |
+ | picture  | Link to the user's profile picture on Github |
+ | access_token | The toke issued by Github |
+ | start    | Unix timestamp of registration on portacode.com |
+ | gitstart | Unix timestamp of registration on github.com |
+ | scope    | The authorized scope |
+ | badge    | Defines additional user permissions |
+
+### Session variables
+
+ | Variable | Description |  
+ |----------|-------------| 
+ | session_ip | The IP address from which the session was registered |
+ | session_id | The database id of the session record |
+ | session_device | The value of `$_SERVER["USER_AGENT"]` of the device that requested the session |
+ | session_country | The country from which the session was created according the IP address creating the session |
+ | session_start | The UNIX timestamp of the time when the session was created |
+ | session_end | The UNIX timestamp of the expiration date of the session |
+
+### Temporary variables
+
+ | Variable | Description |  
+ |----------|-------------| 
+ | error_log | Used by some functions in the class to log some details on failure |
+ | first_login | Indicates whether this is the first time has registred on Portacode or it's just a login |
+ | github_response | Used for debugging, contains the response to an API call to Github's RESTful API |
+ | github_response_header | Contains the HTTP response headers of the last API call performed by a function within the class |
+
 
 ## Functions
-
-
-
-***
-
 
 
 ### GET

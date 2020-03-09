@@ -8,6 +8,8 @@ The following public variables are declared in the class **gituser**
 
 ### User variables
 
+<details><summary></summary>
+
  | Variable | Description |  
  |----------|-------------| 
  | id       | User id in Portacode's database |
@@ -22,7 +24,11 @@ The following public variables are declared in the class **gituser**
  | scope    | The authorized scope |
  | badge    | Defines additional user permissions |
 
+</details>
+
 ### Session variables
+
+<details><summary></summary>
 
  | Variable | Description |  
  |----------|-------------| 
@@ -33,7 +39,11 @@ The following public variables are declared in the class **gituser**
  | session_start | The UNIX timestamp of the time when the session was created |
  | session_end | The UNIX timestamp of the expiration date of the session |
 
+</details>
+
 ### Temporary variables
+
+<details><summary></summary>
 
  | Variable | Description |  
  |----------|-------------| 
@@ -42,12 +52,14 @@ The following public variables are declared in the class **gituser**
  | github_response | Used for debugging, contains the response to an API call to Github's RESTful API |
  | github_response_header | Contains the HTTP response headers of the last API call performed by a function within the class |
 
+</details>
 
 ## Functions
 
 
 ### GET
-Makes an HTTP request with the method GET on behalf of the current user.
+<details><summary>
+Makes an HTTP request with the method GET on behalf of the current user.</summary>
 
 ```php
 gituser->GET(string $link)
@@ -62,6 +74,7 @@ An associative array of the JSON response of the API or **FALSE** on failure. To
 **Note**
 Whenever this function is called, the HTTP response headers sent by GitHub's API are stored as an associative array in `gituser->github_response_header`
 
+</details>
 
 
 ***
@@ -69,7 +82,8 @@ Whenever this function is called, the HTTP response headers sent by GitHub's API
 
 
 ### POST
-Makes an HTTP request with the method POST on behalf of the current user.
+<details><summary>
+Makes an HTTP request with the method POST on behalf of the current user.</summary>
 
 ```php
 gituser->POST(string $link, array $args)
@@ -85,12 +99,15 @@ An associative array of the JSON response of the API or **FALSE** on failure. To
 **Note**
 Whenever this function is called, the HTTP response headers sent by GitHub's API are stored as an associative array in `gituser->github_response_header`
 
+</details>
+
 
 ***
 
 
 ### PUT
-Makes an HTTP request with the method PUT on behalf of the current user.
+<details><summary>
+Makes an HTTP request with the method PUT on behalf of the current user.</summary>
 
 ```php
 gituser->PUT(string $link, array $args)
@@ -105,6 +122,9 @@ An associative array of the JSON response of the API or **FALSE** on failure. To
 
 **Note**
 Whenever this function is called, the HTTP response headers sent by GitHub's API are stored as an associative array in `gituser->github_response_header`
+
+</details>
+
 
 ### decrypt
 ### encrypt

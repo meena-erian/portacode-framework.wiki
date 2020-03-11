@@ -129,11 +129,88 @@ Whenever this function is called, the HTTP response headers sent by GitHub's API
 ### decrypt
 ### encrypt
 ### generate_session
+<details><summary>
+This function is used to create a new login session, register it on the database, and send its cookie to the client in the response header.</summary>
+
+```php
+gituser->generate_session($expires = 480)(string $code)
+```
+
+**Parameters**
+* `$expires`: The session timeout in minutes.
+
+**Return value**
+No return value.
+
+</details>
+
+
+***
+
+
 ### get_current_user
+<details><summary>
+This function checks the **PORTACODESESSIONID** cookie to resume an active login session. it's a wrapper for the function gituser::select().</summary>
+
+```php
+gituser::get_current_user()
+```
+
+**Parameters**
+* No parameters
+
+**Return value**
+This function returns true a gituser object of the loggedin user on success, **NULL** otherwise if no session cookie was found, or **string** error code returned by gituser::select()
+
+</details>
+
+
+***
+
+
 ### hasBadge
+<details><summary>
+Used to check if the user making the HTTP request occupies a specific `$role` in the website. This is a static function, however, it checks the $currentUser global variable as the user in context.</summary>
+
+```php
+gituser::hasBadge(string $role)
+```
+
+**Parameters**
+* `$role`: A predefined role that will be checked.
+
+**Return value**
+Returns true is the $currentUser has the badge specified in $role or false otherwise.
+
+</details>
+
+
+***
+
+
 ### has_scope
+<details><summary>
+This function is just a wrapper for gituser::scope_contains. It checks if the user in context authorized portacode with the specified $scope. </summary>
+
+```php
+gituser->has_scope(string $scope)
+```
+
+**Parameters**
+* `$scope`: A github authorization scope that will be compared with the currently authorized scopes of the user in context.
+
+**Return value**
+Returns true if enough permissions were granted for the specified scope or false otherwise.
+
+</details>
+
+
+***
+
+
 ### initialize_by_github_code
-This function takes a verification code sent from GitHub's OAuth API and uses is used on login, signup and even for further scope authorization.
+<details><summary>
+This function takes a verification code sent from GitHub's OAuth API and uses is used on login, signup and even for further scope authorization.</summary>
 
 ```php
 gituser->initialize_by_github_code(string $code)
@@ -157,6 +234,7 @@ To get more detailed information on what caused the error, use `gituser->error_l
 **Note**
 Whenever this function is called, the HTTP response headers sent by GitHub's API are stored as an associative array in `gituser->github_response_header`
 
+</details>
 
 
 ***
@@ -164,10 +242,75 @@ Whenever this function is called, the HTTP response headers sent by GitHub's API
 
 
 ### is
+<details><summary>
+Used to check if the user in context occupies a specific `$role` in the website. Same as gituser::hasBadge except that this function is a memeber function and uses the object context rather than the $currentUser global variable</summary>
+
+```php
+gituser->is(string $role)
+```
+
+**Parameters**
+* `$role`:  A predefined role that will be checked.
+
+**Return value**
+Returns true if the user in context has the badge specified in $role or false otherwise.
+
+</details>
+
+
+***
+
+
 ### login
+<details><summary>
+This function is used for login, signup, or further authentication by sending the user to github to request a verification code which is then handles by gituser->initialize_by_github_code().</summary>
+
+```php
+gituser::login(array $options)
+```
+
+**Parameters**
+* `$options`: An array containing any of the following options.
+
+ | Option | Description | Default |
+ |--------|-------------|---------|
+ | scope | The authorization scope to be requested | `user:email` |
+ | stay_loggedin | **DEPRECATED** | **true** | 
+ | redirect_uri | **RESERVED** | `https://portacode.com/authorized` |
+ | redirect_to | The resource to which the client will be redirected upon successful authorization | `$_SERVER['SCRIPT_URI']` |
+ | state | **RESERVED** | **RESERVED** |
+ | return | When set to true, the function returns the generated link to Github's OAuth login. This approrach is not recommended | **false** |
+
+**Return value**
+This function has no return value unless $options["return"] is set to **true**; in such case the function returns the generated link to Github's OAuth login rather than redirecting the user to it.
+
+</details>
+
+
+***
+
+
+### scope_contains
+<details><summary>A comparision function for authorization scopes.</summary>
+
+```php
+gituser::scope_contains(string $large, string $small)
+```
+
+**Parameters**
+* `$large`: An authorization scope or comma-separated scopes.
+* `$small`: An authorization scope or comma-separated scopes.
+
+**Return value**
+Returns true if the $large scope contains or implies all scopes in the $small scope or more. False otherwise.
+
+</details>
+
+
+***
+
+
 ### multipart_formdata_encode
 ### random_key
 ### revoke_token
 ### save_http_response_header
-### save_http_response_header
-### scope_contains
